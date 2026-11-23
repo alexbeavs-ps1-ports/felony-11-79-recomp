@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Felony 11-79"
+id = "SLES-00940"
+players = 1
+exe = "disc/SLES_009.40"
+disc = "disc/Felony 11-79 (Europe) (En,Fr,De).cue"
+discs = ["disc/Felony 11-79 (Europe) (En,Fr,De).cue"]
+disc_serials = ["SLES-00940"]
+load_address = "0x80010000"
+entry_pc = "0x80012820"
+text_size = "0x000DD800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Felony 11-79 (Europe) (En,Fr,De).bin"
+cue_name = "Felony 11-79 (Europe) (En,Fr,De).cue"
+boot_exe = "SLES_009.40"
+known_sizes = [387870672]
+known_md5 = [
+  "dc43ec4dbb03abbbe68c8b744d871331",
+]
+known_sha1 = [
+  "2cf8fa4e01739edc7dd201f8a5bbe27a51f29f8f",
+]
+known_crc32 = [
+  "e8a0b335",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH5552.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Felony 11-79 Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "cf43c0301be379e4f403335a69bbd72ff39ae7d7d1431d18b91f1464e89225e5"

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Felony 11-79",
+  "system": "PS1",
+  "type": "recomp",
+  "toolchain": "psxrecomp",
+  "status": "exploring",
+  "project": "felony-11-79-recomp",
+  "original": {
+    "region": "Europe",
+    "serial": "SLES-00940"
+  }
+}
